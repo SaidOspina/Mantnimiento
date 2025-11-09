@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimiento Físico de Computadores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .competencia {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 20px 30px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button:hover {
+            background: rgba(255,255,255,0.1);
+            border-bottom: 3px solid #3498db;
+        }
+
+        nav button.active {
+            background: rgba(255,255,255,0.2);
+            border-bottom: 3px solid #3498db;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #3498db;
+            border: 3px solid white;
+        }
+
+        .tiempo {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52,152,219,0.4);
+        }
+
+        .quiz {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .question {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .question label {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .question label:hover {
+            background: #e3f2fd;
+        }
+
+        .question input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .result {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .result.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeeba;
+        }
+
+        .formato {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .formato h3 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52,152,219,0.2);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .badge-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .badge-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            nav button {
+                padding: 15px 20px;
+                font-size: 0.9em;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Mantenimiento Físico de Computadores</h1>
+            <p style="margin-top: 10px; font-size: 1.1em;">Técnico en Ensamble y Mantenimiento de Computadores</p>
+            <div class="competencia">
+                <strong>Competencia:</strong> Aplicar técnicas de mantenimiento físico de equipos según el manual del fabricante
+            </div>
+            <p style="margin-top: 15px;">⏱️ Duración: 4 horas</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-section="inicio">🎯 Inicio</button>
+            <button class="nav-btn" data-section="desarrollo">🛠️ Desarrollo</button>
+            <button class="nav-btn" data-section="formato">📋 Formato</button>
+            <button class="nav-btn" data-section="cierre">💬 Cierre</button>
+            <button class="nav-btn" data-section="evaluacion">📝 Evaluación</button>
+        </nav>
+
+        <div class="content">
+            <!-- Sección Inicio -->
+            <div class="section active" id="inicio">
+                <h2>🎯 Inicio - Debate (30 minutos)</h2>
+                
+                <div class="alert alert-info">
+                    <strong>Objetivo:</strong> Reflexionar sobre la importancia del mantenimiento preventivo y generar conciencia sobre su impacto en el rendimiento y vida útil de los equipos.
+                </div>
+
+                <div class="card">
+                    <h3>Pregunta Central del Debate</h3>
+                    <p style="font-size: 1.3em; text-align: center; padding: 20px; background: #e3f2fd; border-radius: 10px; margin: 20px 0;">
+                        ❓ <strong>¿Por qué es importante el mantenimiento físico preventivo?</strong>
+                    </p>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>Preguntas Guía</h3>
+                        <ul class="checklist">
+                            <li>¿Qué problemas puede causar el polvo acumulado?</li>
+                            <li>¿Cómo afecta la temperatura al rendimiento?</li>
+                            <li>¿Qué sucede si no se revisan los ventiladores?</li>
+                            <li>¿Por qué fallan las fuentes de poder?</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Actividad de Registro</h3>
+                        <p>Los estudiantes deben:</p>
+                        <ul class="checklist">
+                            <li>Compartir experiencias personales</li>
+                            <li>Aportar ideas y argumentos</li>
+                            <li>Registrar conclusiones grupales</li>
+                            <li>Identificar malas prácticas comunes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📝 Registro de Opiniones</h3>
+                    <div class="form-group">
+                        <label>Tu opinión sobre el mantenimiento preventivo:</label>
+                        <textarea id="opinion" placeholder="Escribe aquí tu opinión sobre la importancia del mantenimiento preventivo..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Has tenido alguna experiencia con equipos sin mantenimiento?</label>
+                        <textarea id="experiencia" placeholder="Comparte tu experiencia..."></textarea>
+                    </div>
+                    <button class="btn" onclick="guardarDebate()">💾 Guardar Participación</button>
+                    <div id="debateResult" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Sección Desarrollo -->
+            <div class="section" id="desarrollo">
+                <h2>🛠️ Desarrollo - Práctica (2 horas 30 minutos)</h2>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Normas de Seguridad:</strong> Antes de iniciar, asegúrate de desconectar el equipo de la corriente eléctrica y usar pulsera antiestática.
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="tiempo">⏱️ 30 min</span>
+                        <h3>Fase 1: Demostración del Docente</h3>
+                        <p>El instructor demostrará:</p>
+                        <ul class="checklist">
+                            <li>Protocolo de seguridad antes de abrir el equipo</li>
+                            <li>Técnicas correctas de desarme del case</li>
+                            <li>Identificación de componentes internos</li>
+                            <li>Métodos de limpieza seguros</li>
+                            <li>Revisión visual de componentes críticos</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="tiempo">⏱️ 1 hora 30 min</span>
+                        <h3>Fase 2: Práctica Individual/Grupal</h3>
+                        <p>Los estudiantes aplicarán mantenimiento físico a su equipo asignado:</p>
+                        <div class="grid">
+                            <div class="card">
+                                <h3>Limpieza Externa</h3>
+                                <ul class="checklist">
+                                    <li>Gabinete y superficies</li>
+                                    <li>Puertos y conectores</li>
+                                    <li>Teclado y periféricos</li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>Limpieza Interna</h3>
+                                <ul class="checklist">
+                                    <li>Remover polvo con aire comprimido</li>
+                                    <li>Limpiar ventiladores</li>
+                                    <li>Revisar disipadores</li>
+                                </ul>
+                            </div>
+                            <div class="card">
+                                <h3>Revisión de Componentes</h3>
+                                <ul class="checklist">
+                                    <li>Estado de la fuente de poder</li>
+                                    <li>Funcionamiento de ventiladores</li>
+                                    <li>Conexión de cables</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="tiempo">⏱️ 30 min</span>
+                        <h3>Fase 3: Documentación</h3>
+                        <p>Completar el formato de mantenimiento y tomar fotografías del proceso:</p>
+                        <ul class="checklist">
+                            <li>Estado inicial del equipo</li>
+                            <li>Proceso de limpieza</li>
+                            <li>Componentes revisados</li>
+                            <li>Estado final del equipo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📦 Herramientas Necesarias</h3>
+                    <div class="grid">
+                        <div>
+                            <span class="badge badge-primary">Destornilladores</span>
+                            <span class="badge badge-primary">Aire comprimido</span>
+                            <span class="badge badge-primary">Brocha suave</span>
+                        </div>
+                        <div>
+                            <span class="badge badge-warning">Pulsera antiestática</span>
+                            <span class="badge badge-warning">Alcohol isopropílico</span>
+                            <span class="badge badge-warning">Paños de microfibra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 Tip Profesional:</strong> Toma fotografías en cada paso para documentar tu trabajo y facilitar el reensambla del equipo.
+                </div>
+            </div>
+
+            <!-- Sección Formato -->
+            <div class="section" id="formato">
+                <h2>📋 Formato de Mantenimiento Físico</h2>
+
+                <div class="formato">
+                    <h3>FORMATO INSTITUCIONAL DE MANTENIMIENTO FÍSICO</h3>
+                    
+                    <div class="form-group">
+                        <label>Fecha del Mantenimiento:</label>
+                        <input type="date" id="fecha">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre del Técnico:</label>
+                        <input type="text" id="tecnico" placeholder="Tu nombre completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Identificación del Equipo:</label>
+                        <input type="text" id="equipoId" placeholder="Marca, modelo y serial del equipo">
+                    </div>
+
+                    <h4 style="margin-top: 30px; color: #2c3e50;">Estado Inicial del Equipo</h4>
+                    
+                    <div class="form-group">
+                        <label>Nivel de Polvo Acumulado:</label>
+                        <select id="nivelPolvo">
+                            <option value="">Selecciona...</option>
+                            <option value="bajo">Bajo (limpio)</option>
+                            <option value="medio">Medio (polvo visible)</option>
+                            <option value="alto">Alto (muy sucio)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado de Ventiladores:</label>
+                        <select id="estadoVentiladores">
+                            <option value="">Selecciona...</option>
+                            <option value="excelente">Excelente (funcionan sin ruido)</option>
+                            <option value="bueno">Bueno (funcionan con ruido leve)</option>
+                            <option value="regular">Regular (ruido considerable)</option>
+                            <option value="malo">Malo (no funcionan o muy ruidosos)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado de la Fuente de Poder:</label>
+                        <select id="estadoFuente">
+                            <option value="">Selecciona...</option>
+                            <option value="excelente">Excelente</option>
+                            <option value="bueno">Bueno</option>
+                            <option value="regular">Regular</option>
+                            <option value="malo">Malo</option>
+                        </select>
+                    </div>
+
+                    <h4 style="margin-top: 30px; color: #2c3e50;">Trabajos Realizados</h4>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="check1"> Limpieza externa del gabinete
+                        </label>
+                        <label>
+                            <input type="checkbox" id="check2"> Limpieza interna con aire comprimido
+                        </label>
+                        <label>
+                            <input type="checkbox" id="check3"> Limpieza de ventiladores
+                        </label>
+                        <label>
+                            <input type="checkbox" id="check4"> Revisión de cables y conexiones
+                        </label>
+                        <label>
+                            <input type="checkbox" id="check5"> Revisión de fuente de poder
+                        </label>
+                        <label>
+                            <input type="checkbox" id="check6"> Revisión de disipadores
+                        </label>
+                        <label>
+                            <input type="checkbox" id="check7"> Limpieza de contactos
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Observaciones y Problemas Encontrados:</label>
+                        <textarea id="observaciones" placeholder="Describe cualquier problema, componente dañado o situación inusual encontrada durante el mantenimiento..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Recomendaciones:</label>
+                        <textarea id="recomendaciones" placeholder="Recomendaciones para el usuario o futuras intervenciones necesarias..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado Final del Equipo:</label>
+                        <textarea id="estadoFinal" placeholder="Describe el estado del equipo después del mantenimiento..."></textarea>
+                    </div>
+
+                    <button class="btn" onclick="generarFormato()">📄 Generar Formato PDF</button>
+                    <button class="btn" onclick="limpiarFormato()">🔄 Limpiar Formulario</button>
+                    <div id="formatoResult" class="result"></div>
+                </div>
+            </div>
+
+            <!-- Sección Cierre -->
+            <div class="section" id="cierre">
+                <h2>💬 Cierre - Socialización (1 hora)</h2>
+
+                <div class="alert alert-success">
+                    <strong>Objetivo:</strong> Compartir experiencias, aprendizajes y generar conclusiones grupales sobre buenas prácticas de mantenimiento.
+                </div>
+
+                <div class="card">
+                    <h3>Actividades de Cierre</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="tiempo">⏱️ 30 min</span>
+                            <h3>Socialización de Resultados</h3>
+                            <p>Cada estudiante o grupo presentará:</p>
+                            <ul class="checklist">
+                                <li>Estado inicial vs estado final del equipo</li>
+                                <li>Problemas encontrados durante el mantenimiento</li>
+                                <li>Diferencias significativas entre equipos</li>
+                                <li>Dificultades enfrentadas y cómo se resolvieron</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="tiempo">⏱️ 30 min</span>
+                            <h3>Conclusión Grupal</h3>
+                            <p>El grupo discutirá y documentará:</p>
+                            <ul class="checklist">
+                                <li>Buenas prácticas identificadas</li>
+                                <li>Errores comunes a evitar</li>
+                                <li>Importancia del mantenimiento preventivo</li>
+                                <li>Frecuencia recomendada de mantenimiento</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Diferencias Encontradas Entre Equipos</h3>
+                    <div class="form-group">
+                        <label>Equipo más sucio vs más limpio:</label>
+                        <textarea id="comparacion" placeholder="Describe las diferencias encontradas entre equipos..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Problemas comunes identificados:</label>
+                        <textarea id="problemasComunes" placeholder="¿Qué problemas se repitieron en varios equipos?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Lección aprendida más importante:</label>
+                        <textarea id="leccion" placeholder="¿Cuál fue el aprendizaje más valioso de esta práctica?"></textarea>
+                    </div>
+                    <button class="btn" onclick="guardarCierre()">💾 Guardar Conclusiones</button>
+                    <div id="cierreResult" class="result"></div>
+                </div>
+
+                <div class="card">
+                    <h3>✅ Buenas Prácticas de Mantenimiento</h3>
+                    <div class="grid">
+                        <div>
+                            <h4>Frecuencia Recomendada:</h4>
+                            <ul class="checklist">
+                                <li>Limpieza básica: mensual</li>
+                                <li>Limpieza profunda: trimestral</li>
+                                <li>Revisión de componentes: semestral</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Medidas Preventivas:</h4>
+                            <ul class="checklist">
+                                <li>Mantener el área de trabajo limpia</li>
+                                <li>Evitar comer/beber cerca del equipo</li>
+                                <li>Usar protectores de polvo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección Evaluación -->
+            <div class="section" id="evaluacion">
+                <h2>📝 Evaluación del Módulo</h2>
+
+                <div class="card">
+                    <h3>Criterios de Evaluación</h3>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>📚 Conocimientos (30%)</h3>
+                            <p>Cuestionario corto sobre teoría del mantenimiento físico</p>
+                        </div>
+                        <div class="card">
+                            <h3>⚡ Desempeño (40%)</h3>
+                            <p>Aplicación correcta de protocolos de seguridad y técnicas de mantenimiento</p>
+                        </div>
+                        <div class="card">
+                            <h3>📋 Evidencia (30%)</h3>
+                            <p>Formato de mantenimiento físico diligenciado, fotografías y participación</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz">
+                    <h3>📝 Cuestionario de Conocimientos</h3>
+                    
+                    <div class="question">
+                        <p><strong>1. ¿Cuál es la principal razón para realizar mantenimiento físico preventivo?</strong></p>
+                        <label><input type="radio" name="q1" value="a"> Para que el equipo se vea más bonito</label>
+                        <label><input type="radio" name="q1" value="b"> Para prevenir fallos, mejorar el rendimiento y alargar la vida útil del equipo</label>
+                        <label><input type="radio" name="q1" value="c"> Solo para cumplir con una normativa</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>2. ¿Qué puede causar la acumulación de polvo en los componentes internos?</strong></p>
+                        <label><input type="radio" name="q2" value="a"> Sobrecalentamiento y reducción del rendimiento</label>
+                        <label><input type="radio" name="q2" value="b"> Mejora en la ventilación</label>
+                        <label><input type="radio" name="q2" value="c"> No causa ningún problema</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>3. ¿Por qué es importante desconectar el equipo antes del mantenimiento?</strong></p>
+                        <label><input type="radio" name="q3" value="a"> Para ahorrar energía</label>
+                        <label><input type="radio" name="q3" value="b"> Para prevenir descargas eléctricas y daños a los componentes</label>
+                        <label><input type="radio" name="q3" value="c"> No es necesario desconectarlo</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>4. ¿Qué herramienta NO se debe usar para limpiar el interior de un PC?</strong></p>
+                        <label><input type="radio" name="q4" value="a"> Aire comprimido</label>
+                        <label><input type="radio" name="q4" value="b"> Aspiradora doméstica común</label>
+                        <label><input type="radio" name="q4" value="c"> Brocha suave</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>5. ¿Con qué frecuencia se recomienda hacer un mantenimiento físico profundo?</strong></p>
+                        <label><input type="radio" name="q5" value="a"> Cada 5 años</label>
+                        <label><input type="radio" name="q5" value="b"> Trimestralmente</label>
+                        <label><input type="radio" name="q5" value="c"> Solo cuando el equipo falla</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>6. ¿Para qué sirve la pulsera antiestática?</strong></p>
+                        <label><input type="radio" name="q6" value="a"> Para prevenir daños por electricidad estática en los componentes</label>
+                        <label><input type="radio" name="q6" value="b"> Para verse más profesional</label>
+                        <label><input type="radio" name="q6" value="c"> No tiene ninguna función importante</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>7. ¿Qué componente es más susceptible a daños por sobrecalentamiento?</strong></p>
+                        <label><input type="radio" name="q7" value="a"> El gabinete</label>
+                        <label><input type="radio" name="q7" value="b"> El procesador (CPU)</label>
+                        <label><input type="radio" name="q7" value="c"> Los cables</label>
+                    </div>
+
+                    <div class="question">
+                        <p><strong>8. ¿Qué se debe revisar en la fuente de poder durante el mantenimiento?</strong></p>
+                        <label><input type="radio" name="q8" value="a"> Solo el color</label>
+                        <label><input type="radio" name="q8" value="b"> Limpieza del ventilador, cables en buen estado y ausencia de ruidos extraños</label>
+                        <label><input type="radio" name="q8" value="c"> Nada, no se debe tocar</label>
+                    </div>
+
+                    <button class="btn" onclick="evaluarQuiz()">✅ Evaluar Cuestionario</button>
+                    <div id="quizResult" class="result"></div>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Lista de Verificación de Desempeño</h3>
+                    <p>El instructor evaluará los siguientes aspectos durante la práctica:</p>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #ddd;">
+                            <th style="padding: 15px; text-align: left;">Aspecto a Evaluar</th>
+                            <th style="padding: 15px; text-align: center; width: 100px;">Puntos</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Desconecta el equipo antes de iniciar</td>
+                            <td style="padding: 12px; text-align: center;">10</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Usa pulsera antiestática</td>
+                            <td style="padding: 12px; text-align: center;">10</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Organiza y cuida los componentes removidos</td>
+                            <td style="padding: 12px; text-align: center;">10</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Aplica técnicas de limpieza correctamente</td>
+                            <td style="padding: 12px; text-align: center;">15</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Revisa todos los componentes indicados</td>
+                            <td style="padding: 12px; text-align: center;">15</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Documenta el proceso con fotografías</td>
+                            <td style="padding: 12px; text-align: center;">10</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Completa el formato correctamente</td>
+                            <td style="padding: 12px; text-align: center;">15</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 12px;">Reensambla el equipo correctamente</td>
+                            <td style="padding: 12px; text-align: center;">15</td>
+                        </tr>
+                        <tr style="background: #e3f2fd; font-weight: bold;">
+                            <td style="padding: 15px;">Total</td>
+                            <td style="padding: 15px; text-align: center;">100</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>📸 Evidencias Requeridas</h3>
+                    <div class="checklist">
+                        <li>Fotografía del estado inicial del equipo (antes de la limpieza)</li>
+                        <li>Fotografías durante el proceso de desarme</li>
+                        <li>Fotografías del proceso de limpieza</li>
+                        <li>Fotografía de componentes críticos revisados</li>
+                        <li>Fotografía del estado final del equipo</li>
+                        <li>Formato de mantenimiento físico completado</li>
+                        <li>Registro de participación en el debate inicial</li>
+                        <li>Participación en la socialización final</li>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegación entre secciones
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetSection = button.dataset.section;
+                
+                // Remover clase active de todos los botones y secciones
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                sections.forEach(section => section.classList.remove('active'));
+                
+                // Agregar clase active al botón y sección correspondiente
+                button.classList.add('active');
+                document.getElementById(targetSection).classList.add('active');
+                
+                // Scroll suave hacia arriba
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Función para guardar participación en el debate
+        function guardarDebate() {
+            const opinion = document.getElementById('opinion').value;
+            const experiencia = document.getElementById('experiencia').value;
+            const result = document.getElementById('debateResult');
+            
+            if (opinion.trim() === '' || experiencia.trim() === '') {
+                result.className = 'result show warning';
+                result.innerHTML = '⚠️ Por favor completa ambos campos antes de guardar.';
+            } else {
+                result.className = 'result show success';
+                result.innerHTML = '✅ Tu participación ha sido registrada exitosamente. ¡Excelente reflexión!';
+            }
+        }
+
+        // Función para evaluar el quiz
+        function evaluarQuiz() {
+            const respuestas = {
+                q1: 'b',
+                q2: 'a',
+                q3: 'b',
+                q4: 'b',
+                q5: 'b',
+                q6: 'a',
+                q7: 'b',
+                q8: 'b'
+            };
+            
+            let correctas = 0;
+            let total = Object.keys(respuestas).length;
+            
+            for (let pregunta in respuestas) {
+                const selected = document.querySelector(`input[name="${pregunta}"]:checked`);
+                if (selected && selected.value === respuestas[pregunta]) {
+                    correctas++;
+                }
+            }
+            
+            const porcentaje = (correctas / total) * 100;
+            const result = document.getElementById('quizResult');
+            
+            if (porcentaje >= 70) {
+                result.className = 'result show success';
+                result.innerHTML = `🎉 ¡Excelente! Obtuviste ${correctas} de ${total} respuestas correctas (${porcentaje.toFixed(0)}%). Has aprobado el cuestionario.`;
+            } else {
+                result.className = 'result show warning';
+                result.innerHTML = `📚 Obtuviste ${correctas} de ${total} respuestas correctas (${porcentaje.toFixed(0)}%). Te recomendamos revisar el material y volver a intentarlo.`;
+            }
+        }
+
+        // Función para generar formato
+        function generarFormato() {
+            const fecha = document.getElementById('fecha').value;
+            const tecnico = document.getElementById('tecnico').value;
+            const equipoId = document.getElementById('equipoId').value;
+            const result = document.getElementById('formatoResult');
+            
+            if (!fecha || !tecnico || !equipoId) {
+                result.className = 'result show warning';
+                result.innerHTML = '⚠️ Por favor completa al menos los campos básicos (Fecha, Técnico e Identificación del Equipo).';
+                return;
+            }
+            
+            result.className = 'result show success';
+            result.innerHTML = '✅ Formato generado exitosamente. En un entorno real, esto generaría un PDF descargable con toda la información ingresada.';
+        }
+
+        // Función para limpiar formato
+        function limpiarFormato() {
+            if (confirm('¿Estás seguro de que deseas limpiar todos los campos del formulario?')) {
+                document.getElementById('fecha').value = '';
+                document.getElementById('tecnico').value = '';
+                document.getElementById('equipoId').value = '';
+                document.getElementById('nivelPolvo').value = '';
+                document.getElementById('estadoVentiladores').value = '';
+                document.getElementById('estadoFuente').value = '';
+                document.getElementById('observaciones').value = '';
+                document.getElementById('recomendaciones').value = '';
+                document.getElementById('estadoFinal').value = '';
+                
+                const checkboxes = document.querySelectorAll('#formato input[type="checkbox"]');
+                checkboxes.forEach(cb => cb.checked = false);
+                
+                const result = document.getElementById('formatoResult');
+                result.className = 'result show success';
+                result.innerHTML = '🔄 Formulario limpiado exitosamente.';
+            }
+        }
+
+        // Función para guardar cierre
+        function guardarCierre() {
+            const comparacion = document.getElementById('comparacion').value;
+            const problemas = document.getElementById('problemasComunes').value;
+            const leccion = document.getElementById('leccion').value;
+            const result = document.getElementById('cierreResult');
+            
+            if (comparacion.trim() === '' || problemas.trim() === '' || leccion.trim() === '') {
+                result.className = 'result show warning';
+                result.innerHTML = '⚠️ Por favor completa todos los campos de las conclusiones.';
+            } else {
+                result.className = 'result show success';
+                result.innerHTML = '✅ Conclusiones guardadas exitosamente. ¡Excelente trabajo de análisis y reflexión!';
+            }
+        }
+
+        // Establecer fecha actual por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fecha').value = today;
+        });
+    </script>
+</body>
+</html>
